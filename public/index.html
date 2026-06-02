@@ -6,17 +6,41 @@
     <title>ShelfLife Radar</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
+  <body data-theme="day">
     <div class="shell">
       <header class="hero">
-        <div>
-          <p class="eyebrow">Expiry tracking for small shops</p>
+        <div class="hero-copy-wrap">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Expiry Tracking For Small Shops</p>
           <h1>ShelfLife Radar</h1>
-          <p class="hero-copy">小超市/便利店临期商品拍照记录与提醒系统。拍照、填保质期、设定提醒，减少人工逐个检查和过期损耗。</p>
+          <p class="hero-copy" data-i18n="hero.copy">
+            小超市和便利店的临期商品拍照记录与提醒系统。拍照、填日期、看提醒，减少人工逐个检查和过期损耗。
+          </p>
         </div>
-        <div class="hero-metrics">
-          <div><strong id="heroDue">0</strong><span>需要处理</span></div>
-          <div><strong id="heroExpired">0</strong><span>已过期</span></div>
+
+        <div class="hero-side">
+          <div class="hero-toolbar">
+            <div class="toggle-group">
+              <span class="toggle-label" data-i18n="toolbar.theme">Theme</span>
+              <button class="toggle-btn" id="themeDayBtn" type="button" data-theme-value="day">Day</button>
+              <button class="toggle-btn" id="themeNightBtn" type="button" data-theme-value="night">Night</button>
+            </div>
+            <div class="toggle-group">
+              <span class="toggle-label" data-i18n="toolbar.language">Language</span>
+              <button class="toggle-btn" id="langZhBtn" type="button" data-lang-value="zh-CN">简体中文</button>
+              <button class="toggle-btn" id="langEnBtn" type="button" data-lang-value="en">English</button>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div>
+              <strong id="heroDue">0</strong>
+              <span data-i18n="hero.due">需要处理</span>
+            </div>
+            <div>
+              <strong id="heroExpired">0</strong>
+              <span data-i18n="hero.expired">已过期</span>
+            </div>
+          </div>
         </div>
       </header>
 
@@ -25,58 +49,59 @@
           <div class="panel-title">
             <div>
               <p class="eyebrow">01 Record</p>
-              <h2>拍照记录商品</h2>
+              <h2 data-i18n="record.title">拍照记录商品</h2>
             </div>
-            <button class="ghost" id="resetFormBtn" type="button">清空表单</button>
+            <button class="ghost" id="resetFormBtn" type="button" data-i18n="record.reset">清空表单</button>
           </div>
 
           <form id="productForm" class="product-form">
-            <div class="photo-box" id="photoBox">
+            <div class="photo-box">
               <input id="photoInput" type="file" accept="image/*" capture="environment" />
-              <img id="photoPreview" alt="商品照片预览" hidden />
+              <img id="photoPreview" alt="Product preview" hidden />
               <div id="photoEmpty">
-                <strong>点击拍照或上传商品图</strong>
-                <p>照片会压缩后保存在本机浏览器。</p>
+                <strong data-i18n="record.photoTitle">点击拍照或上传商品图</strong>
+                <p data-i18n="record.photoHint">照片会压缩后保存在本机浏览器。</p>
               </div>
             </div>
 
             <div class="settings-grid">
-              <label><span>商品名</span><input id="nameInput" required placeholder="例：某品牌牛奶 250ml" /></label>
               <label>
-                <span>分类</span>
-                <input id="categoryInput" list="categoryList" placeholder="饮料 / 零食 / 乳制品" />
-                <datalist id="categoryList">
-                  <option value="饮料"></option>
-                  <option value="零食"></option>
-                  <option value="乳制品"></option>
-                  <option value="冷藏"></option>
-                  <option value="生鲜"></option>
-                  <option value="日用品"></option>
-                </datalist>
+                <span data-i18n="fields.name">商品名</span>
+                <input id="nameInput" required data-i18n-placeholder="placeholders.name" />
               </label>
-              <label><span>货架位置</span><input id="locationInput" required placeholder="例：饮料区 A1 / 冷柜 C2" /></label>
-              <label><span>数量</span><input id="quantityInput" type="number" min="1" step="1" value="1" /></label>
-              <label><span>保质期到期日</span><input id="expiryInput" type="date" required /></label>
               <label>
-                <span>提前提醒</span>
-                <select id="remindInput">
-                  <option value="3">提前 3 天</option>
-                  <option value="7" selected>提前 7 天</option>
-                  <option value="15">提前 15 天</option>
-                  <option value="30">提前 30 天</option>
-                  <option value="60">提前 60 天</option>
-                </select>
+                <span data-i18n="fields.category">分类</span>
+                <input id="categoryInput" list="categoryList" data-i18n-placeholder="placeholders.category" />
+                <datalist id="categoryList"></datalist>
+              </label>
+              <label>
+                <span data-i18n="fields.location">货架位置</span>
+                <input id="locationInput" required data-i18n-placeholder="placeholders.location" />
+              </label>
+              <label>
+                <span data-i18n="fields.quantity">数量</span>
+                <input id="quantityInput" type="number" min="1" step="1" value="1" />
+              </label>
+              <label>
+                <span data-i18n="fields.expiry">保质期到期日</span>
+                <input id="expiryInput" type="date" required />
+              </label>
+              <label>
+                <span data-i18n="fields.reminder">提前提醒</span>
+                <select id="remindInput"></select>
               </label>
             </div>
 
             <label class="notes-field">
-              <span>备注</span>
-              <textarea id="notesInput" rows="4" placeholder="例：同批次还有 6 瓶，在第二排内侧；准备 7 折处理。"></textarea>
+              <span data-i18n="fields.notes">备注</span>
+              <textarea id="notesInput" rows="4" data-i18n-placeholder="placeholders.notes"></textarea>
             </label>
 
             <div class="action-row">
-              <button class="primary" id="saveProductBtn" type="submit">保存商品</button>
-              <span class="hint">第一版不做自动识别日期，先保证“拍照 + 填日期 + 提醒”稳定可用。</span>
+              <button class="primary" id="saveProductBtn" type="submit" data-i18n="record.save">保存商品</button>
+              <span class="hint" data-i18n="record.footerHint">
+                第一版先把“拍照 + 填日期 + 提醒”这条流程做稳定。
+              </span>
             </div>
           </form>
         </section>
@@ -85,20 +110,32 @@
           <div class="panel-title">
             <div>
               <p class="eyebrow">02 Radar</p>
-              <h2>临期看板</h2>
+              <h2 data-i18n="radar.title">临期看板</h2>
             </div>
-            <button class="ghost" id="notifyBtn" type="button">开启通知</button>
+            <button class="ghost" id="notifyBtn" type="button" data-i18n="radar.notify">开启通知</button>
           </div>
 
           <div class="stats-grid">
-            <article class="stat-card ok"><span>正常商品</span><strong id="okCount">0</strong></article>
-            <article class="stat-card warn"><span>临期商品</span><strong id="warnCount">0</strong></article>
-            <article class="stat-card danger"><span>已过期</span><strong id="expiredCount">0</strong></article>
-            <article class="stat-card closed"><span>已处理</span><strong id="closedCount">0</strong></article>
+            <article class="stat-card ok">
+              <span data-i18n="radar.normal">正常商品</span>
+              <strong id="okCount">0</strong>
+            </article>
+            <article class="stat-card warn">
+              <span data-i18n="radar.warning">临期商品</span>
+              <strong id="warnCount">0</strong>
+            </article>
+            <article class="stat-card danger">
+              <span data-i18n="radar.expired">已过期</span>
+              <strong id="expiredCount">0</strong>
+            </article>
+            <article class="stat-card closed">
+              <span data-i18n="radar.handled">已处理</span>
+              <strong id="closedCount">0</strong>
+            </article>
           </div>
 
           <div class="alert-list" id="alertList">
-            <p class="empty-text">暂无需要提醒的商品。</p>
+            <p class="empty-text" data-i18n="radar.empty">暂无需要提醒的商品。</p>
           </div>
         </section>
 
@@ -106,29 +143,22 @@
           <div class="panel-title">
             <div>
               <p class="eyebrow">03 Inventory</p>
-              <h2>商品台账</h2>
+              <h2 data-i18n="inventory.title">商品台账</h2>
             </div>
             <div class="tool-row">
-              <button class="ghost" id="exportCsvBtn" type="button">导出 CSV</button>
-              <button class="ghost" id="exportJsonBtn" type="button">导出 JSON</button>
-              <label class="ghost import-btn">导入 JSON<input id="importJsonInput" type="file" accept="application/json,.json" hidden /></label>
+              <button class="ghost" id="exportCsvBtn" type="button" data-i18n="inventory.exportCsv">导出 CSV</button>
+              <button class="ghost" id="exportJsonBtn" type="button" data-i18n="inventory.exportJson">导出 JSON</button>
+              <label class="ghost import-btn">
+                <span data-i18n="inventory.importJson">导入 JSON</span>
+                <input id="importJsonInput" type="file" accept="application/json,.json" hidden />
+              </label>
             </div>
           </div>
 
           <div class="filter-row">
-            <input id="searchInput" placeholder="搜索商品名、分类、货架位置..." />
-            <select id="stateFilter">
-              <option value="all">全部状态</option>
-              <option value="active">待处理</option>
-              <option value="warning">临期</option>
-              <option value="expired">已过期</option>
-              <option value="closed">已处理</option>
-            </select>
-            <select id="sortSelect">
-              <option value="expiryAsc">按到期日升序</option>
-              <option value="createdDesc">按录入时间倒序</option>
-              <option value="locationAsc">按货架位置</option>
-            </select>
+            <input id="searchInput" data-i18n-placeholder="placeholders.search" />
+            <select id="stateFilter"></select>
+            <select id="sortSelect"></select>
           </div>
 
           <div id="inventoryList" class="inventory-list"></div>
