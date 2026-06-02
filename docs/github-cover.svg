@@ -1,0 +1,68 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="102" y1="84" x2="1136" y2="592" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF3CE"/>
+      <stop offset="0.42" stop-color="#F4DE9B"/>
+      <stop offset="1" stop-color="#D6E9D7"/>
+    </linearGradient>
+    <linearGradient id="card" x1="794" y1="170" x2="1110" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF6" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#F9F2DF" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="shadow" x="722" y="122" width="468" height="382" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dx="0" dy="18"/>
+      <feGaussianBlur stdDeviation="22"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0941176 0 0 0 0 0.12549 0 0 0 0 0.105882 0 0 0 0.17 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" rx="28" fill="url(#bg)"/>
+  <circle cx="170" cy="96" r="210" fill="#F3C95B" fill-opacity="0.34"/>
+  <circle cx="1118" cy="110" r="170" fill="#73C8BE" fill-opacity="0.38"/>
+  <circle cx="1170" cy="594" r="210" fill="#FFFFFF" fill-opacity="0.26"/>
+
+  <rect x="70" y="74" width="1140" height="492" rx="30" fill="#FFFDF6" fill-opacity="0.44" stroke="#18201B" stroke-opacity="0.08"/>
+
+  <text x="112" y="168" fill="#E07A38" font-family="'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="3.6">LOCAL-FIRST EXPIRY TRACKING</text>
+  <text x="112" y="258" fill="#18201B" font-family="'Segoe UI', Arial, sans-serif" font-size="72" font-weight="800">ShelfLife Radar</text>
+  <text x="112" y="320" fill="#58675D" font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="500">
+    Record product photos, expiry dates, shelf locations, and
+  </text>
+  <text x="112" y="360" fill="#58675D" font-family="'Segoe UI', Arial, sans-serif" font-size="28" font-weight="500">
+    handling status in one simple dashboard for small shops.
+  </text>
+
+  <g filter="url(#shadow)">
+    <rect x="766" y="148" width="380" height="294" rx="28" fill="url(#card)"/>
+  </g>
+
+  <rect x="798" y="178" width="142" height="104" rx="20" fill="#F5D78A"/>
+  <rect x="958" y="178" width="156" height="104" rx="20" fill="#E8F2E3"/>
+  <rect x="798" y="302" width="316" height="26" rx="13" fill="#F3E8CA"/>
+  <rect x="798" y="342" width="278" height="20" rx="10" fill="#EFE2BE"/>
+  <rect x="798" y="390" width="92" height="24" rx="12" fill="#F2C95C"/>
+  <rect x="902" y="390" width="106" height="24" rx="12" fill="#73C8BE" fill-opacity="0.78"/>
+  <rect x="1020" y="390" width="94" height="24" rx="12" fill="#E77A37" fill-opacity="0.24"/>
+
+  <text x="826" y="220" fill="#58675D" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700">WARNING</text>
+  <text x="826" y="262" fill="#18201B" font-family="'Segoe UI', Arial, sans-serif" font-size="42" font-weight="800">18</text>
+
+  <text x="986" y="220" fill="#58675D" font-family="'Segoe UI', Arial, sans-serif" font-size="16" font-weight="700">HANDLED</text>
+  <text x="986" y="262" fill="#18201B" font-family="'Segoe UI', Arial, sans-serif" font-size="42" font-weight="800">42</text>
+
+  <text x="816" y="451" fill="#274F3A" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700">Photo + expiry date + action log</text>
+
+  <rect x="112" y="430" width="154" height="44" rx="22" fill="#274F3A"/>
+  <text x="146" y="458" fill="#FFFDF6" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700">Local app</text>
+
+  <rect x="280" y="430" width="182" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.72" stroke="#274F3A" stroke-opacity="0.12"/>
+  <text x="314" y="458" fill="#274F3A" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700">No cloud required</text>
+
+  <rect x="112" y="504" width="998" height="1" fill="#18201B" fill-opacity="0.08"/>
+  <text x="112" y="542" fill="#58675D" font-family="'Segoe UI', Arial, sans-serif" font-size="20" font-weight="500">Open source workflow for convenience stores, groceries, and community retail teams.</text>
+</svg>
